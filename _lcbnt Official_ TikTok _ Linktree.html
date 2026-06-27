@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>.lcbnt | Link in Bio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #eceef1;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      padding: 72px 16px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 28px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .avatar-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #c8c8c8;
+      margin-bottom: 6px;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .username {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .bio {
+      font-size: 0.875rem;
+      color: #333;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      color: #000;
+      text-decoration: none;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+
+    .social-link:hover {
+      transform: scale(1.12);
+    }
+
+    /* ── Links ── */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 8px;
+      min-height: 64px;
+      padding: 12px 52px;
+      text-decoration: none;
+      color: #000;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      width: 100%;
+    }
+
+    .link-card:hover {
+      background: #f5f5f5;
+    }
+
+    .link-thumb {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #e0e0e0;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .link-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .link-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #000;
+      line-height: 1.25;
+      /* clamp to 2 lines max */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .link-sub {
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.5);
+      font-weight: 400;
+    }
+
+    .link-dots {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 4px;
+      opacity: 0.4;
+    }
+
+    .dot {
+      width: 3px;
+      height: 3px;
+      background: #000;
+      border-radius: 50%;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .footer-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #000;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: box-shadow 0.15s ease, background 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .footer-cta:hover {
+      background: #f8f8f8;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      font-size: 0.65rem;
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-links a {
+      color: rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-sep {
+      color: rgba(0, 0, 0, 0.2);
+    }
+
+    /* ── Responsive: on larger screens, simulate a phone frame ── */
+    @media (min-width: 576px) {
+      body {
+        background-color: #d0d3d8;
+        align-items: flex-start;
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+
+      .page {
+        background-color: #eceef1;
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 24px 32px rgba(0, 0, 0, 0.18);
+        min-height: calc(100vh - 80px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── HEADER ── -->
+    <div class="header">
+      <div class="avatar-wrap">
+        <img
+          src="https://ugc.production.linktr.ee/b21baa27-f8fe-4596-ae99-4086379326ec_IMG-9509.jpeg"
+          alt=".lcbnt"
+          onerror="this.style.display='none'"
+        >
+      </div>
+      <h1 class="username">.lcbnt</h1>
+      <p class="bio">DM for Questions</p>
+      <div class="social-row">
+        <a
+          class="social-link"
+          href="https://tiktok.com/@.lcbnt"
+          target="_blank"
+          rel="noopener noreferrer"
+          title=".lcbnt TikTok"
+          aria-label=".lcbnt on TikTok"
+        >
+          <!-- TikTok icon (same path as original) -->
+          <svg fill="currentColor" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.9453 8.68918V15.6727C15.9453 19.1598 13.1048 22.0004 9.6177 22.0004C8.27369 22.0004 7.01685 21.5717 5.99251 20.8525C4.35796 19.7047 3.29004 17.8085 3.29004 15.6727C3.29004 12.1783 6.12333 9.34505 9.6104 9.34505C9.90101 9.34505 10.1843 9.36685 10.4676 9.40318V12.9121H10.4386C10.3151 12.8758 10.1843 12.8394 10.0536 12.8177H9.9954C9.86466 12.8032 9.74114 12.7813 9.60309 12.7813C8.00491 12.7813 6.70448 14.0817 6.70448 15.6799C6.70448 17.2782 8.00491 18.5786 9.60309 18.5786C11.2014 18.5786 12.5018 17.2782 12.5018 15.6799V2.00037H15.938C15.938 2.29822 15.9671 2.58881 16.0179 2.87213C16.2649 4.1798 17.035 5.30584 18.1175 6.01053C18.873 6.50452 19.7593 6.78785 20.7182 6.78785V10.2241C18.9416 10.2241 17.288 9.65222 15.9453 8.68918Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── LINKS ── -->
+    <div class="links">
+
+      <!-- 1 — Free Camera settings (digital download; links back to Linktree) -->
+      <a
+        class="link-card"
+        href="https://linktr.ee/lcbnt"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="link-thumb"
+          src="https://ugc.production.linktr.ee/e253dab1-23c2-4df2-9782-a9dc99c3eb47_Blanc-Texte-Sur-Photo-Guide-de-Randonne-Image-Pinterest.png"
+          alt=""
+          loading="lazy"
+          onerror="this.style.background='#ddd';this.style.display='block'"
+        >
+        <div class="link-content">
+          <span class="link-title">Free Camera settings + 10 aesthetic wallpapers</span>
+          <span class="link-sub">11 files · Free</span>
+        </div>
+        <div class="link-dots" aria-hidden="true">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </a>
+
+      <!-- 2 — Photo Quality Guide -->
+      <a
+        class="link-card"
+        href="https://shop.beacons.ai/lcbnt/e94533cd-d990-44d2-b6ba-59a970afd8eb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="link-thumb"
+          src="https://ugc.production.linktr.ee/0643bd35-bb0d-467d-b8a2-730e43933de7_IMG-1678.jpeg"
+          alt=""
+          loading="lazy"
+          onerror="this.style.background='#ddd';this.style.display='block'"
+        >
+        <div class="link-content">
+          <span class="link-title">Photo Quality Guide</span>
+        </div>
+        <div class="link-dots" aria-hidden="true">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </a>
+
+      <!-- 3 — Photo Quality Guide Pro + Camera Settings -->
+      <a
+        class="link-card"
+        href="https://shop.beacons.ai/lcbnt/f27bf1c4-3fa2-4529-ad63-9203a4f77f09"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="link-thumb"
+          src="https://ugc.production.linktr.ee/5cb59f09-274a-4e51-a622-3d25a2acd5e6_IMG-1754.jpeg"
+          alt=""
+          loading="lazy"
+          onerror="this.style.background='#ddd';this.style.display='block'"
+        >
+        <div class="link-content">
+          <span class="link-title">Photo Quality Guide Pro + Camera Settings 📸 (25% off)</span>
+        </div>
+        <div class="link-dots" aria-hidden="true">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </a>
+
+      <!-- 4 — 3 in 1 Content Creator Bundle -->
+      <a
+        class="link-card"
+        href="https://shop.beacons.ai/lcbnt/42dc6637-be96-4dec-b727-63c248641c85"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="link-thumb"
+          src="https://ugc.production.linktr.ee/9357e5cf-d8f4-4cd7-b765-dead6a8182b4_IMG-2661.jpeg"
+          alt=""
+          loading="lazy"
+          onerror="this.style.background='#ddd';this.style.display='block'"
+        >
+        <div class="link-content">
+          <span class="link-title">3 in 1 Content Creator Bundle 📦</span>
+        </div>
+        <div class="link-dots" aria-hidden="true">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</body>
+</html>
